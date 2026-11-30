@@ -22,5 +22,8 @@ results/*.npz
 # scratch scripts
 tools/
 
+# page renders used to proof the PDF by eye
+_chk/
+
 __pycache__/
 *.pyc
