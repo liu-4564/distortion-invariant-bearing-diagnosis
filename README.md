@@ -5,7 +5,7 @@ Code for the study
 > **Distortion-invariant cyclostationary detection of bearing faults: envelope-spectrum
 > invariance under coarse quantisation and sensor saturation**
 
-Jiarui Liu, School of Mechanical and Electrical Equipment, Linyi Campus,
+Jiarui Liu, School of Mechanical and Electrical Equipment,
 Qingdao University of Technology, Linyi, China.
 
 This repository carries the code and the machine-readable results. The manuscript itself and
