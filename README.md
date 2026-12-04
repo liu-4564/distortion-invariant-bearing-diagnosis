@@ -1,9 +1,9 @@
-# Distortion-invariant cyclostationary detection of bearing faults
+# Distortion-invariant bearing diagnosis
 
 Code for the study
 
-> **Distortion-invariant cyclostationary detection of bearing faults: envelope-spectrum
-> invariance under coarse quantisation and sensor saturation**
+> **Envelope-spectrum invariance under amplitude distortion: why kurtogram-based band
+> selection fails on coarse and saturated front ends**
 
 Jiarui Liu, School of Mechanical and Electrical Equipment,
 Qingdao University of Technology, Linyi, China.
