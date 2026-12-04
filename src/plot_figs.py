@@ -259,7 +259,7 @@ def fig_framework():
             ha="center", va="center", fontsize=_fs(8.0), color="#6d5527", linespacing=1.7)
     ax.add_patch(Rectangle((4.60, 0.22), 5.25, 0.86, fc="#eef4ef", ec="none", zorder=1))
     ax.text(7.22, 0.65, "one $\\eta$ multiplies line and floor:\n"
-                        "the ratio survives (13), kurtosis does not (15)",
+                        "the ratio survives (8), kurtosis does not (10)",
             ha="center", va="center", fontsize=_fs(8.0), color="#2b5241", linespacing=1.7)
 
     ax.text(0.15, 2.80, "(a) acquisition", fontsize=_fs(9.4), fontweight="bold", color=C["ink"])
@@ -685,7 +685,7 @@ def fig_clipping():
             mew=0.9, ms=4.0, label="guard-ring floor")
     bo = np.linspace(-3, 12, 40)
     ax.plot(bo, [T.clipping_attenuation_db(b) for b in bo], color=C["kg"], lw=1.1,
-            ls=(0, (4, 1.5)), label="predicted, eq. (13)")
+            ls=(0, (4, 1.5)), label="predicted, eq. (8)")
     ax.invert_xaxis()
     ax.set_ylim(-13, 0.8)
     ax.set_xlabel("clipping back-off (dB re $\\sigma_x$)")
