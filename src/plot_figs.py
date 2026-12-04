@@ -25,7 +25,7 @@ import theory as T
 # Every figure is drawn at 174 mm and placed at 168 mm in the manuscript, so a
 # point size shrinks by 4 % on the way to the page.  SCALE buys that back and
 # a little more: the journal asks for 8-12 pt lettering at final size.
-SCALE = 1.12
+SCALE = float(os.environ.get("FIG_SCALE", "1.12"))
 # Springer asks for 8-12 pt lettering at final size.  The artwork is drawn at
 # 174 mm and printed at COLUMN_MM, so a point on the canvas loses 4 %: the
 # floor below is what a label needs to clear 8 pt on the page.
@@ -310,7 +310,7 @@ def fig_theory():
     ax.fill_between(bo, y, 0, color=C["kg"], alpha=0.10, lw=0)
     ax.axhline(0, color=C["grey"], lw=0.5, ls=(0, (1, 1.4)))
     ax.axvspan(-3, 12, color=C["coh"], alpha=0.07, lw=0)
-    ax.text(4.2, -16.4, "range swept in 6.6", fontsize=_fs(6.4), color=C["coh"],
+    ax.text(4.2, -16.4, "range swept in $\\S$6.4", fontsize=_fs(6.4), color=C["coh"],
             ha="center")
     ax.set_xlabel("clipping back-off (dB re $\\sigma_x$)")
     ax.set_ylabel("predicted modulation loss (dB)")
