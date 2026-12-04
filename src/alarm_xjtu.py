@@ -62,9 +62,10 @@ def main():
                                           base=np.arange(len(g)) < NVIS)))
     R = pd.concat(rows, ignore_index=True)
     # Thresholds are calibrated per bit depth on that bit depth's own baseline, as on
-    # CWRU (Section 5.1): the index has a bit-depth-dependent *offset* (Section 6.2),
-    # so a threshold carried over from 16 bits would penalise a coarse converter by
-    # that offset rather than measure a change of shape.  The cost of the fixed-16-bit
+    # CWRU (Section 5.1) and as specified for XJTU-SY (Section 5.2): the index sits
+    # within 0.7 dB of its 16-bit curve but not on it (Section 6.5), so a threshold
+    # carried over from 16 bits would penalise a coarse converter by that offset
+    # rather than measure a change of shape.  The cost of the fixed-16-bit
     # alternative is reported in the text.
     thr = (R[R.base].groupby(["bits", "col"])["res"].quantile(1 - NOMINAL)
            .rename("thr").reset_index())

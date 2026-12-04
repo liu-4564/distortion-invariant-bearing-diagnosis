@@ -1,9 +1,9 @@
 """How far are the fault harmonics from where the nominal orders put them?
 
-Section 6.8 attributes part of the low detection count on XJTU-SY to a speed
-mismatch that smears a four-harmonic comb.  This measures it instead of asserting
-it: for each outer- and inner-race bearing, at the end of its life, the comb score
-is evaluated on a grid of centre orders around the nominal one, in the sub-band
+Part of the low detection count on XJTU-SY may come from a speed mismatch that
+smears a four-harmonic comb.  This measures it instead of asserting it: for each
+outer- and inner-race bearing, at the end of its life, the comb score is
+evaluated on a grid of centre orders around the nominal one, in the sub-band
 where the nominal comb scores highest.  Reported are the relative offset of the
 arg-max, the gain from re-centring, and the width of the family in resolution
 cells of a 1.28 s record.

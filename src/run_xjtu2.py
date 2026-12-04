@@ -4,14 +4,14 @@ Indicators reduced from every record, so that the effect of bit depth on *alarm
 time* can be compared between the proposed index and a conventional one:
 
   idx       -- max over sub-bands and over the three bearing orders of the comb
-               statistic (17), dB.  This is the detector used in Sections 6.4-6.6.
+               statistic (6), dB.  This is the detector used in Section 6.5.
   L{OR,IR,B}-- the same statistic for a single order, *median* over the ten
                sub-bands, dB.  Replacing the maximum by the median removes the
                order-statistics tail of a max over thirty noisy estimates, which
                matters for a trend but not for a two-class decision.
   idx_med   -- max(LOR, LIR, LB), i.e. order-agnostic but band-robust.
   kurt      -- max over the same sub-bands of the band kurtosis, i.e. the
-               band-selected envelope-kurtosis indicator of Section 6.4.
+               band-selected envelope kurtosis that Section 6.5 compares against.
 
 Records are subsampled with a single stride so that every bearing contributes at
 most MAXREC points and the record sets of all indicators coincide exactly.

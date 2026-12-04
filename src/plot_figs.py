@@ -26,9 +26,9 @@ import theory as T
 # point size shrinks by 4 % on the way to the page.  SCALE buys that back and
 # a little more: the journal asks for 8-12 pt lettering at final size.
 SCALE = float(os.environ.get("FIG_SCALE", "1.12"))
-# Springer asks for 8-12 pt lettering at final size.  The artwork is drawn at
-# 174 mm and printed at COLUMN_MM, so a point on the canvas loses 4 %: the
-# floor below is what a label needs to clear 8 pt on the page.
+# Same rule for the floor: a point on the 174 mm canvas loses 4 % when the
+# artwork is printed at COLUMN_MM, so MIN_PT is what a label needs to clear 8 pt
+# on the page.
 MIN_PT = 8.4
 # width at which the manuscript places the artwork, and therefore the printed
 # width of the TIFF: it must stay at or under the 174 mm the guidelines allow
