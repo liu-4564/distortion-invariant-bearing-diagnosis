@@ -105,6 +105,17 @@ python src/report_numbers.py      # prints the reduction of every CSVs
 python src/plot_figs.py all       # figures into figs/
 ```
 
+The two experiments of the supplementary material have their own entry points. S1 needs no
+downloaded data, because its records are generated from stated parameters; S2 reads the same
+CWRU records as the rest of the paper.
+
+```bash
+pip install torch                 # only for the baseline of S2
+python src/supp_synth.py          # S1: synthetic ground truth for (8), 840 records (~40 s)
+python src/supp_cnn.py            # S2: 1-D CNN on the raw waveform, 7 bit depths (~6 min)
+python src/supp_figs.py           # figures S1 and S2, 660 dpi
+```
+
 `report_numbers.py` needs the per-window files, so run the experiments that produce them
 first. Those files are 20–40 MB each and are not committed; the summary CSVs in `results/`
 are.

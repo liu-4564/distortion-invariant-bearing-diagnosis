@@ -147,7 +147,7 @@ def burst_train(fs=12000.0, dur=1.0, f_rep=105.9, f_res=3500.0, zeta=0.05,
         tk = k * T + rng.normal(0, jitter * T)
         if tk > dur:
             break
-        i0 = int(tk * fs)
+        i0 = max(0, int(tk * fs))       # the first impact can jitter before t = 0
         m = min(n - i0, int(0.02 * fs))
         if m > 0:
             tt = np.arange(m) / fs
