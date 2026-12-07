@@ -23,6 +23,11 @@ through one scalar, and a ratio of two quantities scaled by that scalar is uncha
 The scalar is `h(rho) = sqrt(E[g(rho Z)^2])`, `Z ~ N(0,1)`, and the modulation that survives
 is `eta(rho) = rho h'(rho) / h(rho)`.
 
+Read at the marginal rather than at the envelope, the same scalar gives `Var(y)/Delta^2` as a
+monotone function of `sigma/Delta`, so a node can recover its own loading ratio from the record
+by inversion, with no extra sensor: `loading_ratio.py` recovers it to a median of 0.3 % at four
+bits and 0.6 % at three, once the signal spans at least one quantisation step.
+
 Everything is computed from two public datasets by the scripts below.
 
 ## Layout
@@ -45,6 +50,7 @@ data/                datasets, not committed (see below)
 | `width_study.py` | sub-band width ablation at 16 bits |
 | `validate_theory.py` | window-by-window test of the prediction, no fitted parameter |
 | `arcsine.py` | Van Vleck's arcsine law at the limiter, gain invariance, the two-channel check |
+| `loading_ratio.py` | the loading ratio read off the record by inverting the marginal transfer, no extra sensor |
 | `ball_order_ab.py` | is the ball comb at 2xBSF or 4xBSF? (A/B, answers 2xBSF) |
 | `offset_cwru.py`, `offset_xjtu.py` | order self-checks: where the comb is actually centred |
 | `run_xjtu2.py`, `traj_xjtu.py`, `alarm_xjtu.py` | XJTU-SY: degradation curves, trajectory agreement, alarm time |
@@ -89,6 +95,7 @@ python src/ablation.py
 python src/width_study.py
 python src/validate_theory.py
 python src/arcsine.py             # Van Vleck test and gain sweep
+python src/loading_ratio.py       # blind estimate of the loading ratio, 672 windows
 python src/offset_cwru.py
 python src/ball_order_ab.py
 python src/run_xjtu2.py           # run-to-failure, four bit depths (~40 min)
