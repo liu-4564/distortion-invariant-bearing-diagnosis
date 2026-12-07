@@ -22,14 +22,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bdsp as P
 import theory as T
 
-# Every figure is drawn at 174 mm and placed at 168 mm in the manuscript, so a
-# point size shrinks by 4 % on the way to the page.  SCALE buys that back and
-# a little more: the journal asks for 8-12 pt lettering at final size.
+# The figures are drawn at their own canvas width, between 141 and 178 mm, and
+# printed at 168 mm, so a point either shrinks by up to 6 % or grows.  SCALE
+# takes the average case up; MIN_PT is the floor that still clears 8 pt on the
+# page for the widest canvas (178 mm, 5.8 % reduction: 8.6 x 0.942 = 8.1 pt).
 SCALE = float(os.environ.get("FIG_SCALE", "1.12"))
-# Same rule for the floor: a point on the 174 mm canvas loses 4 % when the
-# artwork is printed at COLUMN_MM, so MIN_PT is what a label needs to clear 8 pt
-# on the page.
-MIN_PT = 8.4
+MIN_PT = 8.6
 # width at which the manuscript places the artwork, and therefore the printed
 # width of the TIFF: it must stay at or under the 174 mm the guidelines allow
 COLUMN_MM = 168.0
@@ -568,11 +566,15 @@ def fig_detection():
         sc["KG"] = (g[[f"kgL_{c}" for c in ("or", "ir", "b")]].max(axis=1).values,
                     (g.cls == "N").values)
         sc["KURT"] = (g[[f"k{k}" for k in range(8)]].max(axis=1).values, (g.cls == "N").values)
-        for name, key, col in (("coherence", "COH", C["coh"]), ("kurtogram", "KG", C["kg"]),
-                               ("kurtosis", "KURT", C["kurt"])):
+        # the three detectors share a panel with no markers, so in a greyscale
+        # print only hue separates them; a distinct stroke weight per detector
+        # keeps them apart in black and white as well
+        for name, key, col, wt in (("coherence", "COH", C["coh"], 1.30),
+                                   ("kurtogram", "KG", C["kg"], 1.00),
+                                   ("kurtosis", "KURT", C["kurt"], 0.78)):
             v, isn = sc[key]
             fp, tp = _roc(v[~isn], v[isn])
-            ax.plot(fp * 100, tp * 100, color=col, ls=ls, lw=1.05 if b == 1 else 0.9,
+            ax.plot(fp * 100, tp * 100, color=col, ls=ls, lw=wt * (1.0 if b == 1 else 0.85),
                     label=name if b == 1 else None)
     ax.set_xscale("log")
     ax.set_xlim(0.9, 30)
